@@ -33,7 +33,7 @@
     {
       "id": "NFR1.2",
       "status": "OK",
-      "target": "logical-components.md — the failure-domain table and the canvas-unavailable row; evidenced only by the three-browser hand-check, which has no automated alternative"
+      "target": "logical-components.md — the canvas-unavailable row, and the top-level error boundary that shows a visible message rather than freezing. Cross-browser behaviour itself has no design home and no test: it is evidenced only by the three-browser hand-check recorded in the pull request"
     },
     {
       "id": "NFR2.1",
@@ -43,7 +43,7 @@
     {
       "id": "NFR2.2",
       "status": "OK",
-      "target": "performance-design.md — 'what a step copies': a no-op system returns its input by reference, a system replaces only the tables it writes, a table replaces only the entities that changed. No automated check; a reading of the step code"
+      "target": "performance-design.md — the identity assertions (a no-op system returns its input by reference; MotionSystem keeps score, round and rng by reference) are mechanical. The per-entity half, that a table replaces only the entities that changed, stays a reading of the step code"
     },
     {
       "id": "NFR2.3",
@@ -53,7 +53,7 @@
     {
       "id": "NFR2.4",
       "status": "OK",
-      "target": "performance-design.md — an ESLint override over src/systems/, src/world.js and src/geometry.js adding Date, performance and crypto to no-restricted-globals and Math.random to no-restricted-properties; src/shell/ and src/rng.js are deliberately outside that scope"
+      "target": "performance-design.md — an ESLint override restricting all of src/** and relaxing only src/main.js and src/shell/**, which also declares the globals the shell legitimately needs. Shared array constants are spread into every block that sets no-restricted-globals, no-restricted-syntax or no-restricted-properties, because flat config replaces rather than merges each key; RESTRICTED_PROPERTIES is U1 list plus Math.random. Block order is asserted by Linter tests loading the real eslint.config.js, not left to a comment."
     },
     {
       "id": "NFR2.5",
@@ -63,12 +63,12 @@
     {
       "id": "NFR3.1",
       "status": "OK",
-      "target": "performance-design.md — Shell owns the pending edge set and clears it only when stepsRun > 0, so a press surviving zero-step frames is delivered exactly once to the next step that runs"
+      "target": "performance-design.md — carryEdges(pending, arriving, stepsRun = 0) in src/input/edge-buffer.js, pure and tested; Shell only holds the result, and that wiring stays untested in src/main.js. The same stepsRun rule carries a latched tap, so the guarantee is one STEP of movement per tap rather than one frame: latching into a single frame fails on a high-refresh display where two frames in three run no step."
     },
     {
       "id": "NFR3.2",
       "status": "OK",
-      "target": "performance-design.md — held keys are level input, re-read every frame, so they need no carry-over and gain no buffering"
+      "target": "performance-design.md — held keys are level input, re-read every frame. The one addition is the tap latch: a key pressed since the last sample joins the held set and is carried until a step consumes it, so a tap between two frame samples is not lost. That is the minimum needed to meet NFR3 on a high-refresh display, not general input buffering; a step sees held union latched, and the movement a tap produces is identical to holding the key for that frame."
     },
     {
       "id": "NFR3.3",
@@ -83,22 +83,22 @@
     {
       "id": "NFR5.3",
       "status": "OK",
-      "target": "security-design.md — the same table; u1-foundations' served-files walker covers U2's modules by walking whatever exists under src/"
+      "target": "security-design.md — u1-foundations served-files.test.js keeps its URL patterns on .js as well as index.html. Only the API patterns moved to ESLint; narrowing the walker to HTML alone would have lost this ID for every JavaScript file, since an external URL reaches the network through img.src, new Audio(), new Worker() or location.href without touching fetch"
     },
     {
       "id": "NFR5.4",
       "status": "OK",
-      "target": "security-design.md — the same walker plus the ESLint restricted-API rules"
+      "target": "security-design.md — ESLint no-restricted-globals and no-restricted-properties own the API checks in JavaScript, which removes the comment false positive by parsing rather than by narrowing the walk"
     },
     {
       "id": "NFR5.5",
       "status": "OK",
-      "target": "security-design.md — src/rng.js as a pure draw(rng) with its own no-magic-numbers override, reading no entropy source, enforced by the ESLint override NFR2.4 adds"
+      "target": "security-design.md — src/rng.js as a pure draw(rng) reading no entropy source, INSIDE the ESLint entropy restriction rather than exempt from it. Its only relaxation is no-magic-numbers"
     },
     {
       "id": "NFR5.6",
       "status": "OK",
-      "target": "security-design.md — gap 2: strip comments and string literals before matching the restricted-API patterns, with two test cases pinning both directions"
+      "target": "security-design.md — ESLint owns the API checks in JavaScript, so a comment reading \"the fetch (AC5.1)\" cannot trip a rule that matches a CallExpression. served-files.test.js KEEPS its URL patterns on .js as well as index.html; the concrete edit is to remove FORBIDDEN_APIS from the .js pass and nothing else. Narrowing the walker to HTML alone would have lost NFR5.1 and NFR8.1 for every JavaScript file."
     },
     {
       "id": "NFR7.3",
@@ -108,7 +108,7 @@
     {
       "id": "NFR7.4",
       "status": "OK",
-      "target": "security-design.md — gap 1: walk every .js outside test/, extract import and export-from specifiers, assert each is relative or node:"
+      "target": "security-design.md — ESLint no-restricted-syntax selectors on ImportDeclaration, ImportExpression, ExportNamedDeclaration and ExportAllDeclaration, tested with fixtures through the Linter API"
     },
     {
       "id": "NFR8.2",
@@ -120,16 +120,53 @@
       "status": "N/A",
       "target": "u1-foundations"
     },
-    { "id": "NFR4.1", "status": "N/A", "target": "u1-foundations" },
-    { "id": "NFR4.2", "status": "N/A", "target": "u1-foundations" },
-    { "id": "NFR4.7", "status": "N/A", "target": "u1-foundations" },
-    { "id": "NFR4.8", "status": "N/A", "target": "u1-foundations" },
-    { "id": "NFR5.1", "status": "N/A", "target": "u1-foundations" },
-    { "id": "NFR5.2", "status": "N/A", "target": "u1-foundations" },
-    { "id": "NFR7.1", "status": "N/A", "target": "u1-foundations" },
-    { "id": "NFR8.1", "status": "N/A", "target": "u1-foundations" }
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    {
+      "id": "NFR4.8",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "N/A",
+      "target": "u1-foundations"
+    }
   ],
   "reverse": [
+    {
+      "id": "C11-AMENDMENT",
+      "status": "N/A",
+      "target": "contract C11 returns { world, accumulatorMs, events } and must also return stepsRun. The zero-step input rule is unimplementable without it: the caller cannot otherwise tell a zero-step frame from a stepping one. Adding a field to a returned object is additive. Recorded alongside the C4 amendment, which the first draft listed alone"
+    },
     {
       "id": "C4-AMENDMENT",
       "status": "N/A",
@@ -138,7 +175,7 @@
     {
       "id": "ONE-FAILURE-DOMAIN",
       "status": "N/A",
-      "target": "logical-components.md records that every component in U2 is a single failure domain: any exception stops the animation loop and the player reloads. This looks like a gap and is not — a single-player game in one tab has nowhere to degrade to, and NFR5's ban on storage means there is no state to corrupt. No error boundary is designed deliberately: a frame wrapped in try/catch would continue on a half-updated world, which is worse than stopping and much harder to diagnose"
+      "target": "logical-components.md records that every component in U2 shares one fate — any exception stops the animation loop — but not one domain: a simulation fault leaves the last good world, because Shell assigns world only after simulation.run returns, and a renderer fault leaves the world wholly intact, because ADR-005 gives the renderer no write path. So there is never a corrupted state to recover from, only a stopped loop. An error boundary IS designed: it stops the loop, does not re-arm requestAnimationFrame, and shows a message in a DOM element rather than on the canvas, because the context may be what threw. Every listener routes to one stop path: InputAdapter's keydown and keyup via an onFatal callback Shell passes in, the resize handler, and start-up itself, all of which run outside the frame catch. The stop path is idempotent, detaches listeners, and falls back to document.body then console.error if the message element is missing. Module-evaluation and import failures remain outside it, named as a limit rather than designed for. The loop is never retried, because a deterministic step would throw again on identical input — not, as an earlier draft argued, because continuing would run on a half-updated world."
     },
     {
       "id": "RENDERER-UNENFORCED",
