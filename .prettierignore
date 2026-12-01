@@ -1,0 +1,15 @@
+# Dependencies and generated lockfile
+node_modules/
+package-lock.json
+
+# AI-DLC workspace and framework files are not project source
+aidlc/
+.claude/
+Claude outputs/
+aidlc.settings.json
+
+# The owner's existing Markdown files are left exactly as they are
+README.md
+CONTRIBUTING.md
+.github/pull_request_template.md
+.mcp.json
