@@ -1,0 +1,21 @@
+{
+  "name": "pieski",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pieski: a small in-browser game about a dog, a stick and a score.",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test",
+    "serve": "node server.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1"
+  }
+}

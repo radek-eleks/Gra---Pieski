@@ -13,7 +13,7 @@
     ".claude/agents/aidlc-composer-agent.md": "sha256:8a636ef223535bdf5c2c4649e6d3916f09bb57b5ed415350b20ba1db3a109780",
     ".claude/agents/aidlc-delivery-agent.md": "sha256:8e3480f155fd98c0cc10310324629148597fa0b90f6d29e89f10ee0dc1eb3c72",
     ".claude/agents/aidlc-design-agent.md": "sha256:bba98c90b82615f42bd74d437c6cf654dde3197f37e055c96ed1d0061be2dca6",
-    ".claude/agents/aidlc-developer-agent.md": "sha256:d8a77183111d4145ae7c847b9eb967f4ae0e97acf2ce98e92bc1b4e8505bd106",
+    ".claude/agents/aidlc-developer-agent.md": "sha256:fb025ce03d6cd5d569eef98ac7c7af1a5caf7410eaa0e11dc29d3142f8c5cd86",
     ".claude/agents/aidlc-devsecops-agent.md": "sha256:d5225bd6acd02d04ec46c6c9c2353e997df4bb499bcb9fbf1abb0d32967eac49",
     ".claude/agents/aidlc-operations-agent.md": "sha256:4b80242042ad15c78655b14c6f4f4312bccff55873a4f56f3bcc0398da6e1ebd",
     ".claude/agents/aidlc-pipeline-deploy-agent.md": "sha256:304e9bdf26d636679b076b7628e97c3cd9a22696373f142e1ee6ae318bb7c1fa",

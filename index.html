@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pieski</title>
+    <!-- A data: favicon: browsers ask for /favicon.ico otherwise, and the server would refuse it. -->
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1b1b1b;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" width="640" height="360">
+      Pieski needs a browser with canvas support to run.
+    </canvas>
+    <!-- Relative URL on purpose: a GitHub Pages project site serves under /<repo>/. -->
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

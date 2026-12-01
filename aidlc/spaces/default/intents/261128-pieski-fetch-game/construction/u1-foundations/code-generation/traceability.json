@@ -1,0 +1,84 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundations",
+  "upstream_ids": [
+    "AC12.2.1",
+    "AC12.2.2",
+    "AC12.2.3",
+    "AC12.5.1",
+    "AC12.5.2",
+    "AC12.5.3",
+    "NFR1.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR4.7",
+    "NFR4.8",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR8.1"
+  ],
+  "coverage": [
+    { "id": "AC12.2.1", "status": "OK", "target": "package.json" },
+    { "id": "AC12.2.2", "status": "OK", "target": "test/repo/config.test.js" },
+    { "id": "AC12.2.3", "status": "OK", "target": "test/server/is-inside.test.js" },
+    { "id": "AC12.5.1", "status": "OK", "target": "server.js" },
+    { "id": "AC12.5.2", "status": "OK", "target": "test/server/server.test.js" },
+    { "id": "AC12.5.3", "status": "OK", "target": "index.html" },
+    { "id": "NFR1.1", "status": "OK", "target": "index.html" },
+    { "id": "NFR4.1", "status": "OK", "target": "server.js" },
+    { "id": "NFR4.2", "status": "OK", "target": "test/repo/config.test.js" },
+    { "id": "NFR4.3", "status": "OK", "target": "test/repo/config.test.js" },
+    { "id": "NFR4.4", "status": "OK", "target": "server.js" },
+    { "id": "NFR4.5", "status": "OK", "target": "test/server/request-path.test.js" },
+    { "id": "NFR4.6", "status": "OK", "target": "server/method-guard.js" },
+    { "id": "NFR4.7", "status": "OK", "target": "server/host-guard.js" },
+    { "id": "NFR4.8", "status": "OK", "target": "server/mime.js" },
+    { "id": "NFR5.1", "status": "OK", "target": "test/repo/served-files.test.js" },
+    { "id": "NFR5.2", "status": "OK", "target": "test/repo/served-files.test.js" },
+    { "id": "NFR6.1", "status": "OK", "target": "test/repo/config.test.js" },
+    { "id": "NFR6.2", "status": "OK", "target": "src/shell/view-metrics.js" },
+    { "id": "NFR7.1", "status": "OK", "target": "package.json" },
+    { "id": "NFR7.2", "status": "OK", "target": "test/repo/config.test.js" },
+    { "id": "NFR8.1", "status": "OK", "target": "test/repo/served-files.test.js" }
+  ],
+  "reverse": [
+    {
+      "id": "NFR1.1-VERIFICATION",
+      "status": "N/A",
+      "target": "the entry page is implemented and index.html covers NFR1.1, but the affirmed hand-check in Chrome, Edge and Firefox has NOT been performed. Only the built-in browser pane was checked, where scaling matched the mockups table with no console errors. NFR1.1 is implemented, not verified; no automated test can cover it, by the v1 exclusion of browser-driving tests"
+    },
+    {
+      "id": "SKIP-GUARD-FIX",
+      "status": "N/A",
+      "target": "the code review found test/repo/skip-guard.test.js passing vacuously: it matched TAP's '# Subtest: <name>' line, which precedes the result and can never carry '# SKIP', so a skipped junction test would not have been caught. Fixed to match the result line, and proven by flipping the link-escape test to it.skip, observing the guard fail, and reverting"
+    },
+    {
+      "id": "NFR4.5-DEVIATIONS",
+      "status": "N/A",
+      "target": "two gaps against the nine-step algorithm. Fixed: a trailing slash on a file is now 404 rather than serving the file under a second URL, with three test rows added. Not fixed: resolve-file.js has no nearest-existing-ancestor fallback for a missing target (step 8), so a missing file beneath an escaping junction returns 404 instead of 403; nothing is exposed"
+    },
+    {
+      "id": "NFR4.5-CASE-STATUS",
+      "status": "N/A",
+      "target": "confirmed by probe: a case-only mismatch returns 403 from the lexical allowlist (/SRC/MAIN.JS) rather than the 404 the design specifies, while a path differing in case only below the allowlist boundary (src/Main.js) correctly returns 404 from resolve-file. The status depends on which segment differs. The design gives no status for the lexical form, so this is an under-specification to settle rather than a contradiction"
+    },
+    {
+      "id": "OWNER-ACTIONS",
+      "status": "N/A",
+      "target": "five repository settings nothing in this repository can assert: branch protection on main requiring 'test (ubuntu-latest)' and 'test (windows-latest)' (addable only after the workflow reports once), requiring pull requests and applying to administrators, Dependabot security updates, fork-PR workflow approval, and default workflow permissions set to read"
+    },
+    {
+      "id": "C1-LAYOUT",
+      "status": "N/A",
+      "target": "contract C1's layout block in inception/contract-design/contract-summary.md still names only index.html, src/ and test/. The security design asked U1 to record server/ there; it has not been added yet"
+    }
+  ]
+}

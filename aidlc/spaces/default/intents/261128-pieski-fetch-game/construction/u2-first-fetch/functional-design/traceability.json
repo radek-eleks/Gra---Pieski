@@ -1,0 +1,85 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-first-fetch",
+  "upstream_ids": [
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.4",
+    "AC4.1.5",
+    "AC5.1.1",
+    "AC5.1.2",
+    "AC5.1.3",
+    "AC5.2.1",
+    "AC5.2.2",
+    "AC5.2.3",
+    "AC7.1.1",
+    "AC7.1.2",
+    "AC7.1.3",
+    "AC9.1.1",
+    "AC9.1.2",
+    "AC9.1.3",
+    "AC9.1.4"
+  ],
+  "coverage": [
+    { "id": "AC3.1.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC3.1.2", "status": "OK", "target": "functional-spec.md" },
+    {
+      "id": "AC3.1.3",
+      "status": "N/A",
+      "target": "vacuously true in this Unit: the criterion requires an obstacle-free path between home and the stick, and no obstacle exists until u4-hazards-and-scoring. The throw already clamps to the field bounds, which is the whole of the constraint while the field is empty"
+    },
+    { "id": "AC3.1.4", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC3.2.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC3.2.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC4.1.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC4.1.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC4.1.3", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC4.1.4", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC4.1.5", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.1.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.1.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.1.3", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.2.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.2.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.2.3", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC7.1.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC7.1.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC7.1.3", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC9.1.1", "status": "OK", "target": "frontend-components.md" },
+    {
+      "id": "AC9.1.2",
+      "status": "OK",
+      "target": "frontend-components.md"
+    },
+    { "id": "AC9.1.3", "status": "OK", "target": "frontend-components.md" },
+    {
+      "id": "AC9.1.4",
+      "status": "OK",
+      "target": "frontend-components.md"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "DRAW-LIST-WORDING",
+      "status": "N/A",
+      "target": "AC5.2.2, AC7.1.2 and AC9.1.1 each assert on a 'draw list'. No draw list exists: ADR-005 decided the renderer reads the world directly so that no parallel structure can drift from state, so taken literally all three are unsatisfiable. functional-spec.md restates each in state-asserted form, keeping the visual part as the hand-check the criteria already mark. A wording conflict inherited from User Stories, flagged rather than silently reinterpreted"
+    },
+    {
+      "id": "NUMBERS-FROM-OWNER",
+      "status": "N/A",
+      "target": "dog speed, throw distance and the two proximity radii had no value anywhere upstream. They were put to the owner as a single question about the game's rhythm rather than assumed, per the project's recorded correction rule, and the eight-row constants table in functional-spec.md derives from their answers: brisk at about ten fetches a round, and generous pickup"
+    },
+    {
+      "id": "AC9.1.2-AC9.1.4-ENFORCED-IN-U1",
+      "status": "N/A",
+      "target": "the no-external-request and no-storage criteria are already mechanically enforced by u1-foundations' test/repo/served-files.test.js, which fails on fetch, XMLHttpRequest, WebSocket, sendBeacon, storage APIs, cookies, external origins and URL imports anywhere under src/. U2 adds no exception, so this design's obligation is to introduce nothing that would break those tests"
+    }
+  ]
+}

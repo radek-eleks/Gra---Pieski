@@ -1,0 +1,21 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundations",
+  "version": 1,
+  "writes": [
+    { "path": "package.json" },
+    { "path": "package-lock.json" },
+    { "path": ".npmrc" },
+    { "path": "eslint.config.js" },
+    { "path": ".prettierrc" },
+    { "path": ".prettierignore" },
+    { "path": ".gitignore" },
+    { "path": "index.html" },
+    { "path": "server.js" },
+    { "path": "server/" },
+    { "path": "src/" },
+    { "path": "test/" },
+    { "path": ".github/workflows/ci.yml" },
+    { "path": ".github/dependabot.yml" }
+  ]
+}

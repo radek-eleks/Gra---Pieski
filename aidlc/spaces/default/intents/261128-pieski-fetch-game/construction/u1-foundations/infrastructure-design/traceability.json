@@ -1,0 +1,136 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-foundations",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR4.7",
+    "NFR4.8",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR8.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "browser compatibility is verified by hand in Chrome, Edge and Firefox; no infrastructure participates, and the affirmed v1 exclusion of browser-driving tests means CI cannot cover it"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "the test stage of the CI workflow runs the server smoke test that spawns server.js and reads the printed address, on both matrix platforms"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "the test stage runs the package.json assertion that no build script or bundler exists; the pipeline itself has no build stage, which is what makes the claim structurally true. The format:check stage added at this stage is a reporting command, not a build"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "the install stage runs npm ci against a lockfile whose dependencies map is empty; the test stage asserts it"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "the test stage runs the loopback-binding and EADDRINUSE tests with PORT=0, on both platforms"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "the matrix is what makes this real: windows-latest exercises the junction, short-name, backslash and drive-letter cases; ubuntu-latest exercises case-sensitive behaviour. Each skips the other's cases with a stated reason, and the skip count is visible in the run summary"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "the test stage runs the method and Allow-header assertions"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "the test stage runs the Host-header assertions, including the missing-Host and case-insensitive-hostname cases"
+    },
+    {
+      "id": "NFR4.8",
+      "status": "OK",
+      "target": "the test stage runs the content-type and nosniff assertions"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "the test stage runs the walker over index.html and src/ for external origins, URL imports and root-absolute references"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "the test stage runs the same walker for storage and network identifiers; the lint stage runs the no-restricted-globals and no-restricted-properties rules"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "the test stage asserts no jsdom, puppeteer or playwright is declared in either dependency map. That assertion is the whole control: both hosted runner images ship Chrome and Firefox, and the Windows image also ships Edge, so the runners emphatically do carry browsers and their absence cannot be relied on"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "the test stage runs the scale function against every row of the mockups' viewport-to-scale table"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "every tool in the pipeline is free on a public repository: GitHub Actions minutes, Dependabot, and the Node built-in test runner"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "the test stage's import and dependency assertions catch a package being added at all, which is the real control. npm ci itself catches very little: a paid package on the public registry installs normally, and only a private registry needing credentials would fail at install"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "the pipeline has no build or packaging stage, so what is committed is what would be published; the ubuntu-latest job exercises the case-sensitive behaviour GitHub Pages would exhibit"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "INFRA-NONE",
+      "status": "N/A",
+      "target": "no deployment architecture, infrastructure service, shared resource, metric, alert, SLI or SLO exists for this Unit or any later one. Each row in infrastructure-specification.md and monitoring-design.md is 'none' with a project rule or stated requirement as its reason, not a deferral"
+    },
+    {
+      "id": "OWNER-ACTION-1",
+      "status": "N/A",
+      "target": "enabling Dependabot security updates and vulnerability alerts is a GitHub repository setting; nothing in the repository can assert it. Carried as a checklist item on U1's pull request"
+    },
+    {
+      "id": "OWNER-ACTION-2",
+      "status": "N/A",
+      "target": "the affirmed practice that a failing check blocks the merge requires a branch protection rule on main. It must require the status checks by their per-matrix names ('test (ubuntu-latest)', 'test (windows-latest)'), require a pull request, apply to administrators since the owner is the sole admin, and require Code Owners review. A check cannot be selected until it has reported once, so the workflow merges first and the rule follows. A workflow reports status; it does not block. The branch-protection API returned 404 when queried, which with a read-only token is indistinguishable between 'no rule' and 'cannot see it'"
+    },
+    {
+      "id": "OWNER-ACTION-3",
+      "status": "N/A",
+      "target": "two further repository settings nothing in the repository can assert: fork pull-request workflow approval, so a first-time contributor's run needs approval before it executes on a public repository; and default workflow permissions set to read, which protects the next workflow rather than this one, since this one declares its own"
+    },
+    {
+      "id": "INFRA-UNVERSIONED",
+      "status": "N/A",
+      "target": "the branch protection rule and the repository settings above are real configuration that is unversioned, unreviewable and invisible to every check in this pipeline. infrastructure-specification.md records 'IaC approach: none', which is true of infrastructure provisioning but does not cover these"
+    },
+    {
+      "id": "INFRA-RUNNER-DRIFT",
+      "status": "N/A",
+      "target": "the ubuntu-latest and windows-latest labels move when GitHub updates the images, so main can turn red with no change to this repository. No pinning avoids it without taking on image maintenance; recorded so an unexplained failure is recognisable"
+    }
+  ]
+}

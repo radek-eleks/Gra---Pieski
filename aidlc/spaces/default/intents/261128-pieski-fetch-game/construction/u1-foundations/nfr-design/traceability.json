@@ -1,0 +1,141 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-foundations",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR4.7",
+    "NFR4.8",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR8.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "mime.js serving .js as text/javascript, without which no ES module loads; relative URLs and an inlined data-URI favicon in the entry page; hand-checked in the three browsers"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "server.js prints http://127.0.0.1:<port> from server.address(); request-path.js rewrites / to index.html so the printed address resolves"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "a plain-Node test asserts package.json has no build script and no bundler, transpiler or browser-test package in either dependency map"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "a plain-Node test asserts package.json dependencies is absent or empty; a second asserts server/ imports only node: builtins"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "listen({ host: '127.0.0.1', port }) with an EADDRINUSE handler exiting non-zero and naming the port; tested with PORT=0 for an ephemeral port"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "request-path.js applies steps 1-7 lexically in path.posix terms plus a lexical allowlist and the / rewrite; resolve-file.js applies realpath.native, re-checks containment and allowlist, and returns 404 for a directory or missing file; both share is-inside.js"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "method-guard.js first in the pipeline, returning Allow: GET, HEAD with its 405; HEAD is a flag on respond.js, not a second branch"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "host-guard.js runs before resolveFile so no file is read; a missing Host is 403; hostname compared case-insensitively; with PORT=0 the guard reads the port resolved after listen"
+    },
+    {
+      "id": "NFR4.8",
+      "status": "OK",
+      "target": "mime.js maps .html and .js only; respond.js is the single writer and sets X-Content-Type-Options on refusals as well as successes; the extension check moved into the allowlist so an unmapped extension is a real invariant violation"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "a plain-Node test walking index.html and src/ for external origins, URL imports and root-absolute references"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "the same walker for fetch, XMLHttpRequest, WebSocket, sendBeacon, storage and cookies, plus ESLint no-restricted-globals for bare globals and no-restricted-properties for navigator.sendBeacon and document.cookie, which no-restricted-globals cannot reach"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "a plain-Node test asserts no jsdom, puppeteer or playwright in either dependency map; the DOM is confined to src/shell/read-viewport.js"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "src/shell/view-metrics.js as a pure function of viewport width, height, device pixel ratio and the floor, driven by every row of the mockups' viewport-to-scale table"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "inspection; this design introduces no package, and the NFR4.3 import test is what would catch one arriving"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "inspection against the standing project rule; the same import and dependency tests are the mechanical part"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "server/ sits outside the served tree; the entry page uses only relative URLs so a Pages project site under /<repo>/ resolves; the case-sensitive match makes local behaviour equal published behaviour"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "SUP1",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; met by npm ci in the workflow, asserted by a test that greps for both npm ci and npm install"
+    },
+    {
+      "id": "SUP2",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; met by .github/dependabot.yml declaring both ecosystems, asserted by a test that parses it"
+    },
+    {
+      "id": "SUP3",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; met by major-version tag refs, asserted by a test that every uses: line carries an @ ref"
+    },
+    {
+      "id": "SUP4",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; met by two assertions, since either alone is insufficient: package.json has no dependencies, and no module outside test/ imports anything but node: builtins or relative paths"
+    },
+    {
+      "id": "SUP5",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; met by workflow-level permissions contents: read and an on: pull_request trigger, both asserted by a test"
+    },
+    {
+      "id": "SUP6",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; met by ignore-scripts=true in a committed .npmrc, asserted by a test"
+    },
+    {
+      "id": "OWNER-ACTION-1",
+      "status": "N/A",
+      "target": "enabling Dependabot security updates and vulnerability alerts is a GitHub repository setting, not a file; dependabot.yml configures version updates only. Nothing in the repository can assert it, so it is carried as a checklist item on U1's pull request rather than as a design element"
+    }
+  ]
+}
