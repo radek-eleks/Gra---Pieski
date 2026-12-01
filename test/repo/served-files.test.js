@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lintSnippet } from '../helpers/lint.js';
 
 // The NFR5 walkers. They cover every file the browser is served: index.html and
 // everything under src/. An empty dependency map says nothing about a fetch
@@ -81,8 +82,29 @@ describe('no served file uses a root-absolute reference (NFR8.1)', () => {
   }
 });
 
-describe('no served file uses network, storage or cookie APIs (NFR5.2)', () => {
-  for (const file of servedFiles) {
+describe('the JavaScript API check is ESLint, and reads code rather than text (NFR5.6)', () => {
+  it('a comment containing "fetch (" in a module passes', async () => {
+    const messages = await lintSnippet(
+      '// completes the fetch (AC5.1)\nexport const done = true;\n',
+      'src/systems/motion-system.js'
+    );
+    assert.deepEqual(messages, []);
+  });
+
+  it('a real fetch( call in a module fails, naming the rule', async () => {
+    const messages = await lintSnippet(
+      'export const r = fetch("/x");\n',
+      'src/systems/motion-system.js'
+    );
+    assert.ok(messages.some((m) => m.ruleId === 'no-restricted-globals'));
+  });
+});
+
+// JavaScript is checked for these APIs by ESLint (no-restricted-globals and
+// no-restricted-properties), which reads the parse tree, so a comment that says
+// "the fetch (AC5.1)" cannot trip it. The walker keeps the check for index.html.
+describe('no served HTML file uses network, storage or cookie APIs (NFR5.2)', () => {
+  for (const file of servedFiles.filter((f) => !f.endsWith('.js'))) {
     it(`${relativeName(file)} uses none of the forbidden APIs`, () => {
       const text = fs.readFileSync(file, 'utf8');
       const found = FORBIDDEN_APIS.filter((pattern) => pattern.test(text)).map(

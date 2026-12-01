@@ -1,0 +1,16 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-first-fetch",
+  "version": 1,
+  "writes": [
+    { "path": "src/" },
+    { "path": "test/game/" },
+    { "path": "test/input/" },
+    { "path": "test/perf/" },
+    { "path": "test/helpers/" },
+    { "path": "test/repo/eslint-config.test.js" },
+    { "path": "test/repo/served-files.test.js" },
+    { "path": "eslint.config.js" },
+    { "path": "index.html" }
+  ]
+}

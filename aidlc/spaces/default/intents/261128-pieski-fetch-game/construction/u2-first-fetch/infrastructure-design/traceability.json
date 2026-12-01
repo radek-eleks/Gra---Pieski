@@ -1,0 +1,138 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-first-fetch",
+  "upstream_ids": [
+    "NFR2.3",
+    "NFR3.1",
+    "NFR2.2",
+    "NFR2.1",
+    "NFR2.4",
+    "NFR5.5",
+    "NFR2.5",
+    "NFR3.3",
+    "NFR1.2",
+    "NFR4.3",
+    "NFR5.6",
+    "NFR5.1",
+    "NFR8.1",
+    "NFR7.4",
+    "NFR4.9",
+    "NFR5.3",
+    "NFR7.3",
+    "NFR8.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md - runs in the test stage with the rest of the suite; needs nothing from the pipeline beyond node --test discovery"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "inherited unchanged from u1-foundations/infrastructure-design/cicd-pipeline.md — the stage that carries it is U1 work, and U2 adds files to it rather than changing it. the edge-buffer tests run in the test stage. The Shell wiring they do not cover stays untested, as nfr-design records"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "no automated check exists in this stack; the identity assertions in nfr-design cover part of it and the per-entity half is a reading of the step code. No infrastructure participates"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md - the benchmark runs in the ordinary test stage on both matrix platforms. The ratio assertion is machine-independent because both halves slow together; the absolute figure is a coarse net the slower platform must survive. If it flakes despite the 75x margin, the response is to widen the bound and keep the ratio, never to retry the job or allow the test to fail"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md - the lint stage now fails on a simulation module that reads the clock or entropy, because U2 adds those rules to the config. The ESLint fixture tests assert the config still carries them. Lint is the ONLY guard for these once FORBIDDEN_APIS leaves the walker JS pass, so the config sets noInlineConfig for src/** and reportUnusedDisableDirectives: without that, one eslint-disable comment in a game module would silence the rule for the whole file with CI green, and the fixture tests lint strings so they cannot see it"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md - the lint stage, via the entropy restrictions U2 adds; the determinism test runs in the test stage. Lint is the ONLY guard for these once FORBIDDEN_APIS leaves the walker JS pass, so the config sets noInlineConfig for src/** and reportUnusedDisableDirectives: without that, one eslint-disable comment in a game module would silence the rule for the whole file with CI green, and the fixture tests lint strings so they cannot see it"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md - carried by the test stage; no pipeline change needed"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "N/A",
+      "target": "the owner chose hand-check only for the renderer, so this is evidenced by the three-browser check rather than by anything in the pipeline"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "N/A",
+      "target": "browser compatibility is evidenced only by the three-browser hand-check recorded in the pull request. No infrastructure participates, and the affirmed v1 exclusion of browser-driving tests leaves no automated alternative"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "inherited unchanged from u1-foundations/infrastructure-design/cicd-pipeline.md — the stage that carries it is U1 work, and U2 adds files to it rather than changing it. npm ci installs only devDependencies; U2 adds no package, so the install stage is unchanged"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md - the lint stage owns the API checks in JavaScript after U2 removes FORBIDDEN_APIS from the walker JS pass; the ESLint fixture tests assert it. Lint is the ONLY guard for these once FORBIDDEN_APIS leaves the walker JS pass, so the config sets noInlineConfig for src/** and reportUnusedDisableDirectives: without that, one eslint-disable comment in a game module would silence the rule for the whole file with CI green, and the fixture tests lint strings so they cannot see it"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "inherited unchanged from u1-foundations/infrastructure-design/cicd-pipeline.md — the stage that carries it is U1 work, and U2 adds files to it rather than changing it. served-files.test.js keeps its URL patterns on .js as well as index.html, so U2 modules join the walk by existing"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md - no build or packaging stage exists, so what is committed is what would be published. The ubuntu job exercises case-sensitive resolution only for modules a test actually imports: a mis-cased import inside a browser-only shell module would pass CI and fail on Pages. Closing that needs served-files.test.js to resolve each relative specifier case-sensitively, which is named rather than assumed"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md - the lint stage, via the import selectors U2 adds, with the fixture tests loading the real config. Lint is the ONLY guard for these once FORBIDDEN_APIS leaves the walker JS pass, so the config sets noInlineConfig for src/** and reportUnusedDisableDirectives: without that, one eslint-disable comment in a game module would silence the rule for the whole file with CI green, and the fixture tests lint strings so they cannot see it"
+    },
+    {
+      "id": "NFR4.9",
+      "status": "OK",
+      "target": "inherited unchanged from u1-foundations/infrastructure-design/cicd-pipeline.md — the stage that carries it is U1 work, and U2 adds files to it rather than changing it. the config test asserting no build script and no bundler runs unchanged in the test stage"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md - the same walker, in the same stage. Lint is the ONLY guard for these once FORBIDDEN_APIS leaves the walker JS pass, so the config sets noInlineConfig for src/** and reportUnusedDisableDirectives: without that, one eslint-disable comment in a game module would silence the rule for the whole file with CI green, and the fixture tests lint strings so they cannot see it"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "inherited unchanged from u1-foundations/infrastructure-design/cicd-pipeline.md — the stage that carries it is U1 work, and U2 adds files to it rather than changing it. the config test asserting dependencies stays empty runs unchanged"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "inherited unchanged from u1-foundations/infrastructure-design/cicd-pipeline.md — the stage that carries it is U1 work, and U2 adds files to it rather than changing it. same; U2 adds files only under src/, which the allowlist already serves"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "NO-INFRASTRUCTURE-ADDED",
+      "status": "N/A",
+      "target": "U2 is the first Unit with gameplay, which is where a project of this shape usually acquires a score store, a leaderboard or telemetry. It acquires none, and each absence traces to a rule rather than an oversight: NFR5 forbids storage and any network request after load, constraint C5 forbids image and audio files, and a backend and accounts are forbidden outright. infrastructure-specification.md records what U2 was checked against and found not to need"
+    },
+    {
+      "id": "BENCHMARK-IS-NOT-MONITORING",
+      "status": "N/A",
+      "target": "U2 adds the project first performance measurement, which is easy to mistake for the start of observability. It runs once per CI job on a fixed synthetic world, fails a build rather than alerting anyone, and its number is never collected, stored or compared across runs. NFR2 real target of 50 fps with eight hazards is also a test, deferred to u4-hazards-and-scoring"
+    },
+    {
+      "id": "SESSIONID-IS-NOT-TELEMETRY",
+      "status": "N/A",
+      "target": "contract C10 ViewMetrics carries a sessionId, and U2 is the first Unit where a session means something. It is generated at startup, never transmitted, never persisted and read by nothing in U2. Named across two Units deliberately, because a field called sessionId is exactly what acquires an analytics call later from someone assuming that was its purpose"
+    },
+    {
+      "id": "OWNER-ACTIONS-STILL-OPEN",
+      "status": "N/A",
+      "target": "the branch protection rule requiring test (ubuntu-latest) and test (windows-latest), requiring a pull request and applying to administrators, plus fork-PR workflow approval and default workflow permissions set to read. Dependabot security updates were enabled, as the two open bump pull requests show. Nothing in the repository can assert the rest"
+    }
+  ]
+}
