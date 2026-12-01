@@ -29,6 +29,13 @@
     <canvas id="game" width="640" height="360">
       Pieski needs a browser with canvas support to run.
     </canvas>
+    <!-- Shown by the error boundary in src/main.js when the game stops. A hidden
+         element, not text on the canvas, because the failing context may be the
+         thing that threw. -->
+    <p id="fatal" hidden>
+      Pieski stopped because something went wrong. Reload the page to play
+      again.
+    </p>
     <!-- Relative URL on purpose: a GitHub Pages project site serves under /<repo>/. -->
     <script type="module" src="./src/main.js"></script>
   </body>
