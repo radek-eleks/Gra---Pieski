@@ -46,6 +46,13 @@
 
 - **Construction Verification Command**: npm test
 
+- **Unit Ownership**: solo
+
+- **Skeleton Stance**: off
+
+
+
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -106,7 +113,7 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-01T09:38:24Z
+- **Last Updated**: 2026-12-01T10:44:37Z
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning

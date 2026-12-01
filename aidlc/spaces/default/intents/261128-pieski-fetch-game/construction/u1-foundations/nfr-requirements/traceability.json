@@ -1,0 +1,95 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-foundations",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "NFR1.1"
+    },
+    {
+      "id": "NFR2",
+      "status": "N/A",
+      "target": "no game loop and no hazards in this Unit; frame rate is first measurable in u4-hazards-and-scoring, which is where NFR2 is closed. Noted: U1 does set the canvas backing-store size from the integer scale, which is an input to the 50 fps target, so a scale chosen too large would show up as an NFR2 failure in u4 rather than here"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "no input handling in this Unit; InputAdapter and the movement path are built in u2-first-fetch"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "NFR4.1, NFR4.2, NFR4.3, NFR4.4, NFR4.5, NFR4.6"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.1, NFR5.2"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.1, NFR6.2"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "NFR7.1, NFR7.2"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.1"
+    },
+    {
+      "id": "NFR9",
+      "status": "N/A",
+      "target": "hazards and the HazardCatalog seam are built in u4-hazards-and-scoring; nothing in this Unit can be extended by adding a hazard type"
+    },
+    {
+      "id": "NFR10",
+      "status": "N/A",
+      "target": "no player action exists in this Unit; keyboard sufficiency becomes checkable in u3-round-and-screens, once a full round is reachable"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "SUP1",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; the inception requirement set contains no security NFR. Origin: this stage"
+    },
+    {
+      "id": "SUP2",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent. Origin: the owner's answer to Q1 at this stage"
+    },
+    {
+      "id": "SUP3",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent. Origin: the owner's answer to Q2 at this stage"
+    },
+    {
+      "id": "SUP4",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent; it is what makes NFR5 verifiable by inspection. Origin: this stage"
+    },
+    {
+      "id": "SUP5",
+      "status": "N/A",
+      "target": "supply-chain requirement with no inception NFR parent. Origin: this stage"
+    }
+  ]
+}
