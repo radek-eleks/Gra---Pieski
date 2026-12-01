@@ -63,14 +63,45 @@ What the renderer reads from it, each frame:
 | Drawn | Read from |
 |---|---|
 | The field | `Constants` — bounds and the status bar height |
-| The dog | its `Position`, `Facing`, `Sprite` |
-| The stick | its `Position`, if a stick entity exists |
+| The dog | its `Position`, `Facing`, `Sprite.variant` |
+| The stick | its `Position` and `Stick.state`, if a stick entity exists |
 | Home | `Constants` — the home position |
 | The countdown | `Round.countdownStep`, while `phase` is `countdown` |
 | The score | `Score.points` |
 | The carry marker | `Carry` on the dog, and the home highlight ring |
 
 That list is exactly AC9.1.1's five things plus the two that depend on phase.
+Note that home and the field bounds come from `Constants`, **not** the world —
+which is why AC9.1.1 cannot be tested by asserting on world state alone, and is
+tested through a recording stub context instead (see `functional-spec.md`).
+
+### The stick has three drawn states
+
+| `Stick.state` / `Carry` | Drawn as |
+|---|---|
+| `"flight"` | At the interpolated position between thrower and resting place |
+| `"rest"` | At `(restX, restY)`, on the ground |
+| Carried (`Carry` set on the dog) | At the dog's mouth anchor, following it |
+
+No stick entity exists during the countdown, so nothing is drawn for it then.
+
+### Draw order
+
+Back to front, so nothing important is hidden:
+
+1. The field background
+2. Home, including its highlight ring when the dog is carrying
+3. The thrower machine
+4. The stick, when it is in flight or at rest
+5. The dog — and the carried stick at its mouth anchor, so both move together
+6. The status bar over everything
+
+### The status bar
+
+640x40 above the field. The countdown digit is centred; the score sits on the
+left, reading `SCORE n`. Both are drawn from the pixel font, which U1 shipped
+digits for and U3 completes with letters — so in U2 the score label is digits
+only until U3 lands.
 
 ## The frame
 
@@ -107,6 +138,12 @@ Only one, and it is the entire game in U2.
 There is no click target, no focusable element, no tab order and no hover
 state in U2. The canvas is not interactive in the DOM sense; it is a surface
 that gets drawn on.
+
+**`InputAdapter` must call `preventDefault` on the keys it consumes.** The
+arrow keys scroll the page and `Space` scrolls it a screenful; without this the
+window jumps while the player steers, which looks like the game is broken. It
+applies to the four arrow keys and `Space`, and to nothing else — `F11`, the
+browser's own shortcuts and anything unmapped are left alone.
 
 ## Form validation
 

@@ -52,13 +52,13 @@
     { "id": "AC7.1.1", "status": "OK", "target": "functional-spec.md" },
     { "id": "AC7.1.2", "status": "OK", "target": "functional-spec.md" },
     { "id": "AC7.1.3", "status": "OK", "target": "functional-spec.md" },
-    { "id": "AC9.1.1", "status": "OK", "target": "frontend-components.md" },
+    { "id": "AC9.1.1", "status": "OK", "target": "functional-spec.md" },
     {
       "id": "AC9.1.2",
       "status": "OK",
       "target": "frontend-components.md"
     },
-    { "id": "AC9.1.3", "status": "OK", "target": "frontend-components.md" },
+    { "id": "AC9.1.3", "status": "OK", "target": "functional-spec.md" },
     {
       "id": "AC9.1.4",
       "status": "OK",
@@ -69,7 +69,17 @@
     {
       "id": "DRAW-LIST-WORDING",
       "status": "N/A",
-      "target": "AC5.2.2, AC7.1.2 and AC9.1.1 each assert on a 'draw list'. No draw list exists: ADR-005 decided the renderer reads the world directly so that no parallel structure can drift from state, so taken literally all three are unsatisfiable. functional-spec.md restates each in state-asserted form, keeping the visual part as the hand-check the criteria already mark. A wording conflict inherited from User Stories, flagged rather than silently reinterpreted"
+      "target": "AC5.2.2, AC7.1.2 and AC9.1.1 each assert on a 'draw list'. No draw list exists: ADR-005 decided the renderer reads the world directly so no parallel structure can drift from state, so taken literally all three are unsatisfiable. The first draft restated them as assertions on world state, which the review showed was a weakening: home and the field bounds live in Constants rather than the world, no stick exists during the countdown, and the renderer was never exercised. A recording stub 2D context was offered as a way to make them real tests without a browser. SETTLED: the owner chose hand-check only, so the renderer carries no automated test at all. AC9.1.1, AC5.2.2 and AC7.1.2 are satisfied by the three-browser check recorded in the pull request. AC9.1.3 becomes a structural guarantee rather than a checked fact — ADR-005 gives the renderer no write path, but nothing executes it to prove so. Consequence: the renderer is the only module in U2 with no test, and a field it reads can be renamed without anything failing"
+    },
+    {
+      "id": "THROW-RULE-CORRECTED",
+      "status": "N/A",
+      "target": "the first draft chose a uniform bearing then clamped the point into the field. Simulated at 200,000 samples by the reviewer and reproduced independently: 86.2% of throws clamped, mean distance 200px not 350, 72.4% under the stated minimum, 46.5% on the bottom row, shortest throw 36px, giving about 14 fetches a round — the 'Fast' option the owner rejected. It also contradicted components.md, which says a bad launch is re-targeted. Replaced by rejection sampling a uniform point from the inset field against the distance band: measured mean 349px, 25.9% acceptance, 3.86 draws average, worst 40, bounded at 64 with a deterministic fallback. Resulting rhythm 8.82s a cycle, 10.2 fetches a round — the Brisk the owner chose"
+    },
+    {
+      "id": "C2-C5-AMENDMENTS",
+      "status": "N/A",
+      "target": "U2 establishes world state that contract C2 does not yet list — Round.countdownMsRemaining, and a Stick component carrying state ('flight' or 'rest'), restX, restY and flightMsRemaining — and five constants C5 does not list: the two throw distances, the field margin, the home and thrower positions, and the retry limit. Both are additive amendments to contracts U2 owns, named here so a developer does not invent a different shape"
     },
     {
       "id": "NUMBERS-FROM-OWNER",

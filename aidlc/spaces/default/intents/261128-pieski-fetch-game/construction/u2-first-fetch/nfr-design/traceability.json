@@ -1,0 +1,154 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-first-fetch",
+  "upstream_ids": [
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR4.9",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR8.2",
+    "NFR1.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.7",
+    "NFR4.8",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR7.1",
+    "NFR8.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "logical-components.md — the failure-domain table and the canvas-unavailable row; evidenced only by the three-browser hand-check, which has no automated alternative"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "performance-design.md — the two-assertion benchmark: a ratio guard (ten entities under 3x of two, in one process after warm-up) plus a coarse absolute net at 0.05 ms"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "performance-design.md — 'what a step copies': a no-op system returns its input by reference, a system replaces only the tables it writes, a table replaces only the entities that changed. No automated check; a reading of the step code"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "performance-design.md — the cap applied to frameMs before it reaches the accumulator, so the accumulator can never hold more than 250 ms of debt"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "performance-design.md — an ESLint override over src/systems/, src/world.js and src/geometry.js adding Date, performance and crypto to no-restricted-globals and Math.random to no-restricted-properties; src/shell/ and src/rng.js are deliberately outside that scope"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "performance-design.md — the renderer builds no intermediate structure and the draw order is a fixed call sequence rather than a sort"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "performance-design.md — Shell owns the pending edge set and clears it only when stepsRun > 0, so a press surviving zero-step frames is delivered exactly once to the next step that runs"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "performance-design.md — held keys are level input, re-read every frame, so they need no carry-over and gain no buffering"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "performance-design.md — the frame snippet's ordering: renderer.draw is called after simulation.run and is passed the returned world. Held by code review, not a test, because the owner chose hand-check only for the renderer"
+    },
+    {
+      "id": "NFR4.9",
+      "status": "OK",
+      "target": "security-design.md — the 'what U2 must not do, by construction' table; u1-foundations' config test already fails a build script or bundler"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "security-design.md — the same table; u1-foundations' served-files walker covers U2's modules by walking whatever exists under src/"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "security-design.md — the same walker plus the ESLint restricted-API rules"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "security-design.md — src/rng.js as a pure draw(rng) with its own no-magic-numbers override, reading no entropy source, enforced by the ESLint override NFR2.4 adds"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "security-design.md — gap 2: strip comments and string literals before matching the restricted-API patterns, with two test cases pinning both directions"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "security-design.md — the construction table; dependencies staying empty is already covered by u1-foundations"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "security-design.md — gap 1: walk every .js outside test/, extract import and export-from specifiers, assert each is relative or node:"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "security-design.md — the construction table; the server's allowlist makes a file placed outside index.html and src/ simply unreachable"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "u1-foundations"
+    },
+    { "id": "NFR4.1", "status": "N/A", "target": "u1-foundations" },
+    { "id": "NFR4.2", "status": "N/A", "target": "u1-foundations" },
+    { "id": "NFR4.7", "status": "N/A", "target": "u1-foundations" },
+    { "id": "NFR4.8", "status": "N/A", "target": "u1-foundations" },
+    { "id": "NFR5.1", "status": "N/A", "target": "u1-foundations" },
+    { "id": "NFR5.2", "status": "N/A", "target": "u1-foundations" },
+    { "id": "NFR7.1", "status": "N/A", "target": "u1-foundations" },
+    { "id": "NFR8.1", "status": "N/A", "target": "u1-foundations" }
+  ],
+  "reverse": [
+    {
+      "id": "C4-AMENDMENT",
+      "status": "N/A",
+      "target": "contract C4 says edge inputs are delivered to the first step of a frame. On a 120 or 144 Hz display most frames run no step at all, so that wording drops the press. It must read 'the first step that runs'. The design puts the pending edge set in Shell rather than InputAdapter, because frames and steps not lining up is a property of the browser rather than of the game. This also reaches u3-round-and-screens, whose menu confirms are edge presses"
+    },
+    {
+      "id": "ONE-FAILURE-DOMAIN",
+      "status": "N/A",
+      "target": "logical-components.md records that every component in U2 is a single failure domain: any exception stops the animation loop and the player reloads. This looks like a gap and is not — a single-player game in one tab has nowhere to degrade to, and NFR5's ban on storage means there is no state to corrupt. No error boundary is designed deliberately: a frame wrapped in try/catch would continue on a half-updated world, which is worse than stopping and much harder to diagnose"
+    },
+    {
+      "id": "RENDERER-UNENFORCED",
+      "status": "N/A",
+      "target": "ADR-005's guarantee that the renderer writes nothing is a design property, not an enforced one. With the owner's hand-check-only decision the renderer has no test at all, so it rests on code review. The first isolation boundary — the simulation touching no host API — is genuinely enforced, by the ESLint override, and is the structural property that makes every game rule testable in plain Node"
+    },
+    {
+      "id": "BENCHMARK-ON-TWO-PLATFORMS",
+      "status": "N/A",
+      "target": "the CI matrix runs on ubuntu-latest and windows-latest, so NFR2.1's benchmark runs on both and its absolute assertion must survive the slower. That is why the absolute figure is a coarse net at roughly 75x the measured cost and the same-process ratio is the real guard"
+    }
+  ]
+}
