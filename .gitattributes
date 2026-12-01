@@ -1,0 +1,14 @@
+# Normalise line endings across every checkout.
+#
+# Without this, a Windows checkout gets CRLF (core.autocrlf defaults to true
+# there, including on GitHub Actions windows runners) while the committed
+# blobs are LF. Prettier defaults to endOfLine "lf", so `npm run format:check`
+# then fails on every file on Windows while passing on Linux.
+#
+# text=auto lets git detect text files; eol=lf pins their checkout ending.
+* text=auto eol=lf
+
+# Binary files git should never touch.
+*.png binary
+*.ico binary
+*.zip binary
